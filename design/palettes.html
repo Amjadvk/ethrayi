@@ -1,0 +1,147 @@
+<title>Ethrayi Palettes</title>
+<style>
+/* Layout: one column of three directions; each direction shows the same split screen as two phones (light, dark) side by side, stacking on narrow screens. */
+:root {
+  --bg: #f3f3f1; --fg: #18181a; --muted: #6b6b70; --line: rgba(0,0,0,.09); --card: #ffffff; --chip: #ececea;
+  --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e0e10; --fg:#f2f2f2; --muted:#9a9aa1; --line:rgba(255,255,255,.1); --card:#18181b; --chip:#242428; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#0e0e10; --fg:#f2f2f2; --muted:#9a9aa1; --line:rgba(255,255,255,.1); --card:#18181b; --chip:#242428; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--body); }
+.wrap { max-width: 1060px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 64px; display: grid; gap: 44px; }
+header h1 { font: 700 clamp(30px, 6vw, 44px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 62ch; }
+.dir { display: grid; gap: 16px; }
+.dir-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.dir-head h2 { font: 700 26px/1.1 var(--display); margin: 0; letter-spacing: -.01em; }
+.dir-head .tag { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--chip); }
+.dir p.why { margin: 0; color: var(--muted); max-width: 70ch; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sw i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); }
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.cap { font-size: 13px; color: var(--muted); margin: 0 0 8px 6px; }
+
+/* --- The phone mock: the real split screen in each palette. Colors come from the phone's own tokens. --- */
+.phone { --r: 22px; border-radius: 34px; padding: 14px 14px 0; background: var(--p-bg); color: var(--p-ink); font: 400 15px/1.35 var(--body);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px rgba(0,0,0,.12); overflow: hidden; max-width: 100%; }
+.p-title { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 6px 12px; }
+.p-title b { font: 700 22px/1.1 var(--body); letter-spacing: -.02em; }
+.p-title span { color: var(--p-ink2); font-size: 13px; }
+.p-card { background: var(--p-surface); border-radius: var(--r); padding: 14px; box-shadow: var(--p-shadow); }
+.p-card + .p-card { margin-top: 12px; }
+.p-label { font-size: 13px; font-weight: 600; color: var(--p-ink2); margin: 0 2px 10px; }
+.people { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.person { display: grid; justify-items: center; gap: 5px; font-size: 12px; color: var(--p-ink2); flex: none; }
+.av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; }
+.av.you { box-shadow: 0 0 0 2.5px var(--p-surface), 0 0 0 4.5px var(--p-accent); }
+.av.add { background: var(--p-fill); color: var(--p-ink); font-size: 24px; font-weight: 400; border: 1.5px dashed var(--p-ink3); }
+.dish { padding: 12px 2px; }
+.dish + .dish { border-top: 1px solid var(--p-sep); }
+.dish-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.dish-top small { display: block; font-weight: 400; font-size: 12px; color: var(--p-ink2); }
+.dish-top .amt { font-variant-numeric: tabular-nums; }
+.claims { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+.claim { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 3px; border-radius: 999px; border: 1.5px dashed var(--p-ink3); background: none; color: var(--p-ink2); font: 500 13px var(--body); cursor: pointer; transition: transform .12s ease, background .18s ease; }
+.claim .mini { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; opacity: .4; filter: grayscale(.8); transition: opacity .18s, filter .18s; }
+.claim.on { border: 1.5px solid transparent; background: var(--p-accent-soft); color: var(--p-ink); }
+.claim.on .mini { opacity: 1; filter: none; animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+.claim:active { transform: scale(.94); }
+.claim:focus-visible, .p-btn:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+@keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+.p-bar { margin: 12px -14px 0; padding: 12px 14px 16px; background: var(--p-glass); backdrop-filter: blur(18px); border-top: 1px solid var(--p-sep); }
+.owe { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.owe span { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--p-fill); font-size: 13px; font-variant-numeric: tabular-nums; }
+.owe span b { transition: opacity .2s; }
+.owe span.left { background: var(--p-warn-soft); color: var(--p-warn); }
+.p-btn { width: 100%; min-height: 50px; border: 0; border-radius: 999px; background: var(--p-primary); color: var(--p-on-primary); font: 600 16px var(--body); cursor: pointer; transition: transform .12s; }
+.p-btn:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .claim.on .mini { animation: none; } .claim, .p-btn { transition: none; } }
+
+/* --- The three directions, each light and dark --- */
+.graphite.light { --p-bg:#f2f2f0; --p-surface:#ffffff; --p-fill:#ececea; --p-ink:#111113; --p-ink2:#68686e; --p-ink3:#c2c2c6; --p-sep:rgba(0,0,0,.07); --p-accent:#c9cb2b; --p-accent-soft:rgba(201,203,43,.22); --p-primary:#c9cb2b; --p-on-primary:#1b1d05; --p-warn:#b4561a; --p-warn-soft:rgba(232,120,40,.13); --p-glass:rgba(250,250,248,.85); --p-shadow:0 1px 2px rgba(0,0,0,.05); }
+.graphite.dark { --p-bg:#0a0a0b; --p-surface:#17171a; --p-fill:#232327; --p-ink:#f4f4f5; --p-ink2:#9a9aa2; --p-ink3:#45454c; --p-sep:rgba(255,255,255,.07); --p-accent:#d6da3e; --p-accent-soft:rgba(214,218,62,.16); --p-primary:#d6da3e; --p-on-primary:#16170a; --p-warn:#f0a35e; --p-warn-soft:rgba(240,163,94,.14); --p-glass:rgba(20,20,22,.85); --p-shadow:none; }
+.midnight.light { --p-bg:#edf1f7; --p-surface:#ffffff; --p-fill:#e6ebf3; --p-ink:#0f172a; --p-ink2:#5a6478; --p-ink3:#bcc4d2; --p-sep:rgba(15,23,42,.07); --p-accent:#2f6bff; --p-accent-soft:rgba(47,107,255,.13); --p-primary:#0f172a; --p-on-primary:#e8f06a; --p-warn:#c2410c; --p-warn-soft:rgba(234,88,12,.11); --p-glass:rgba(246,248,252,.86); --p-shadow:0 1px 2px rgba(15,23,42,.06); }
+.midnight.dark { --p-bg:#0b1120; --p-surface:#141c2f; --p-fill:#1d2740; --p-ink:#eef2f9; --p-ink2:#93a0b8; --p-ink3:#3a4763; --p-sep:rgba(255,255,255,.07); --p-accent:#d8e24a; --p-accent-soft:rgba(216,226,74,.15); --p-primary:#d8e24a; --p-on-primary:#10160a; --p-warn:#fb923c; --p-warn-soft:rgba(251,146,60,.14); --p-glass:rgba(16,23,40,.86); --p-shadow:none; }
+.forest.light { --p-bg:#f4f3ee; --p-surface:#ffffff; --p-fill:#ecebe4; --p-ink:#14211a; --p-ink2:#5f6b63; --p-ink3:#c3c9c2; --p-sep:rgba(20,33,26,.08); --p-accent:#1f5a3c; --p-accent-soft:rgba(201,203,43,.3); --p-primary:#1f5a3c; --p-on-primary:#f4f8e8; --p-warn:#b45309; --p-warn-soft:rgba(217,119,6,.12); --p-glass:rgba(248,247,242,.86); --p-shadow:0 1px 2px rgba(20,33,26,.06); }
+.forest.dark { --p-bg:#0c1310; --p-surface:#16201a; --p-fill:#1f2b24; --p-ink:#eef3ee; --p-ink2:#97a69c; --p-ink3:#3c4c42; --p-sep:rgba(255,255,255,.07); --p-accent:#c9cb2b; --p-accent-soft:rgba(201,203,43,.17); --p-primary:#c9cb2b; --p-on-primary:#151807; --p-warn:#f59e0b; --p-warn-soft:rgba(245,158,11,.14); --p-glass:rgba(18,26,21,.86); --p-shadow:none; }
+footer { color: var(--muted); font-size: 14px; max-width: 70ch; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+
+<div class="wrap">
+  <header>
+    <h1>Pick Ethrayi's colours</h1>
+    <p>Three directions, each shown on the new split screen in light and dark. Tap the people under a dish to try the new interaction: the totals and the button update as you go. These are previews, not the build.</p>
+  </header>
+
+  <section class="dir" data-dir="graphite">
+    <div class="dir-head"><h2>A. Graphite</h2><span class="tag">Recommended</span></div>
+    <p class="why">True neutral greys, white cards, and your logo's lime as the one bright colour. Closest to Apple's own apps; the lime does all the talking.</p>
+    <div class="swatches"><span class="sw"><i style="background:#f2f2f0"></i>#F2F2F0</span><span class="sw"><i style="background:#111113"></i>#111113</span><span class="sw"><i style="background:#c9cb2b"></i>#C9CB2B</span><span class="sw"><i style="background:#0a0a0b"></i>#0A0A0B</span><span class="sw"><i style="background:#17171a"></i>#17171A</span></div>
+    <div class="phones"></div>
+  </section>
+
+  <section class="dir" data-dir="midnight">
+    <div class="dir-head"><h2>B. Midnight</h2></div>
+    <p class="why">Deep navy ink with a blue for selection and lime kept for money and the main button. Feels like a finance app: crisp, cool, serious.</p>
+    <div class="swatches"><span class="sw"><i style="background:#edf1f7"></i>#EDF1F7</span><span class="sw"><i style="background:#0f172a"></i>#0F172A</span><span class="sw"><i style="background:#2f6bff"></i>#2F6BFF</span><span class="sw"><i style="background:#d8e24a"></i>#D8E24A</span><span class="sw"><i style="background:#0b1120"></i>#0B1120</span></div>
+    <div class="phones"></div>
+  </section>
+
+  <section class="dir" data-dir="forest">
+    <div class="dir-head"><h2>C. Forest</h2></div>
+    <p class="why">Deep green buttons on soft paper, lime as the highlight. Warmer and calmer, closest to the till-roll feel of your logo, without the beige.</p>
+    <div class="swatches"><span class="sw"><i style="background:#f4f3ee"></i>#F4F3EE</span><span class="sw"><i style="background:#1f5a3c"></i>#1F5A3C</span><span class="sw"><i style="background:#c9cb2b"></i>#C9CB2B</span><span class="sw"><i style="background:#0c1310"></i>#0C1310</span><span class="sw"><i style="background:#16201a"></i>#16201A</span></div>
+    <div class="phones"></div>
+  </section>
+
+  <footer>Whichever you pick, the app follows your phone's light or dark setting automatically. The same screen also shows the simpler people row: everyone as a circle, with a dashed + to add someone.</footer>
+</div>
+
+<script>
+// One sample bill (paise). Taxes are shared in proportion to food, like the app.
+const PEOPLE = [{ id: "a", name: "You", init: "A", color: "#6E8B3D", you: true }, { id: "s", name: "Sara", init: "S", color: "#C97B3C" }, { id: "r", name: "Rahul", init: "R", color: "#4E7C8A" }];
+const DISHES = [
+  { name: "Chicken Biryani", meta: "Shared", amt: 26000, on: ["a", "s"] },
+  { name: "Garlic Naan", meta: "3 × ₹60", amt: 18000, on: ["r"] },
+  { name: "Fresh Lime Soda", meta: "", amt: 9000, on: [] },
+];
+const TAX = 2650; // 5% GST on ₹530
+const rupees = (p) => "₹" + (p / 100).toLocaleString("en-IN", { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 });
+
+function phone(dir, mode) {
+  const el = document.createElement("div");
+  const state = DISHES.map((d) => new Set(d.on));
+  el.innerHTML = `<p class="cap">${mode === "light" ? "Light" : "Dark"}</p><div class="phone ${dir} ${mode}">
+    <div class="p-title"><b>Spice Garden</b><span>Lunch · ₹${(53000 + TAX) / 100}</span></div>
+    <div class="p-card"><div class="p-label">Who's splitting?</div><div class="people">
+      ${PEOPLE.map((p) => `<div class="person"><div class="av${p.you ? " you" : ""}" style="background:${p.color}">${p.init}</div>${p.name}</div>`).join("")}
+      <div class="person"><div class="av add">+</div>Add</div></div></div>
+    <div class="p-card"><div class="p-label">Who had what</div><div class="dishes"></div></div>
+    <div class="p-bar"><div class="owe"></div><button class="p-btn" type="button"></button></div></div>`;
+  const dishes = el.querySelector(".dishes"), owe = el.querySelector(".owe"), btn = el.querySelector(".p-btn");
+  function render() {
+    dishes.innerHTML = DISHES.map((d, i) => `<div class="dish"><div class="dish-top"><span>${d.name}<small>${state[i].size ? (state[i].size > 1 ? `Shared ${state[i].size} ways` : d.meta || " ") : '<span style="color:var(--p-warn)">Nobody yet</span>'}</small></span><span class="amt">${rupees(d.amt)}</span></div>
+      <div class="claims">${PEOPLE.map((p) => `<button type="button" class="claim${state[i].has(p.id) ? " on" : ""}" data-d="${i}" data-p="${p.id}" aria-pressed="${state[i].has(p.id)}"><span class="mini" style="background:${p.color}">${p.init}</span>${p.name}</button>`).join("")}</div></div>`).join("");
+    const food = Object.fromEntries(PEOPLE.map((p) => [p.id, 0]));
+    let left = 0;
+    DISHES.forEach((d, i) => { const who = [...state[i]]; if (!who.length) { left += d.amt; return; } who.forEach((id, k) => { food[id] += Math.floor(d.amt / who.length) + (k < d.amt % who.length ? 1 : 0); }); });
+    const share = (f) => f + Math.round((TAX * f) / 53000);
+    owe.innerHTML = PEOPLE.filter((p) => food[p.id]).map((p) => `<span>${p.name} <b>${rupees(share(food[p.id]))}</b></span>`).join("") + (left ? `<span class="left">Unclaimed <b>${rupees(share(left))}</b></span>` : "");
+    const n = DISHES.filter((_, i) => !state[i].size).length;
+    btn.textContent = n ? `Finish with ${n} unclaimed` : "Finish split";
+  }
+  dishes.addEventListener("click", (e) => {
+    const b = e.target.closest(".claim"); if (!b) return;
+    const s = state[+b.dataset.d]; s.has(b.dataset.p) ? s.delete(b.dataset.p) : s.add(b.dataset.p); render();
+  });
+  render();
+  return el;
+}
+document.querySelectorAll(".dir").forEach((sec) => {
+  const box = sec.querySelector(".phones");
+  box.append(phone(sec.dataset.dir, "light"), phone(sec.dataset.dir, "dark"));
+});
+</script>

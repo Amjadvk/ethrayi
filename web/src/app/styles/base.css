@@ -1,0 +1,91 @@
+/* Base: reset, type, and the few layout utilities screens compose with. Spacing in markup is always
+   one of these utilities (or a component's own token), never an inline number. */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font: var(--fw-medium) var(--fs-base) / var(--lh-body) var(--font);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+  font-feature-settings: "ss01", "ss02";
+}
+/* A warm blush at the top of every screen, so the page never feels like a blank sheet. */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto 0; height: 420px; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% -20%, color-mix(in srgb, var(--brand-raspberry) 13%, transparent) 0%, transparent 62%),
+              radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--brand-amber) 12%, transparent) 0%, transparent 70%);
+}
+button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+/* iOS draws its own controls (blue pill buttons, dark boxes) unless told not to. */
+button, input, textarea, select { -webkit-appearance: none; appearance: none; border-radius: 0; }
+/* iOS Safari zooms into any field under 16px; the viewport also sets maximum-scale=1. */
+input, textarea, select { font-size: max(var(--fs-base), 1em); }
+/* Nothing scrolls sideways. clip (not hidden) so sticky headers keep working. */
+html, body { overflow-x: clip; max-width: 100%; }
+button { cursor: pointer; touch-action: manipulation; }
+a { color: var(--c-accent-ink); }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--c-accent) 60%, transparent); outline-offset: 2px; border-radius: var(--r-xs); }
+
+/* --- Type ------------------------------------------------------------------------------------------ */
+.t-display { font-size: var(--fs-5xl); font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: var(--ls-display); }
+.t-large { font-size: var(--fs-4xl); font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: var(--ls-display); }
+.t-title { font-size: var(--fs-2xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: var(--ls-title); }
+.t-title-sm { font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: var(--ls-title); }
+.t-headline { font-size: var(--fs-lg); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.t-body { font-size: var(--fs-base); }
+.t-sub { font-size: var(--fs-md); line-height: var(--lh-body); }
+.t-foot { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.t-cap { font-size: var(--fs-xs); line-height: var(--lh-snug); }
+.t-over { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: var(--ls-caps); text-transform: uppercase; }
+.fw-bold { font-weight: var(--fw-bold); }
+.fw-regular { font-weight: var(--fw-regular); }
+.c2 { color: var(--c-ink-2); }
+.c3 { color: var(--c-ink-3); }
+.tint { color: var(--c-accent-ink); }
+.green { color: var(--c-success); }
+.orange { color: var(--c-warning); }
+.red { color: var(--c-danger); }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.center { text-align: center; }
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --- Layout ---------------------------------------------------------------------------------------- */
+.stack { display: flex; flex-direction: column; gap: var(--sp-3); }
+.stack-1 { display: flex; flex-direction: column; gap: var(--sp-1); }
+.stack-2 { display: flex; flex-direction: column; gap: var(--sp-2); }
+.stack-4 { display: flex; flex-direction: column; gap: var(--sp-4); }
+.stack-lg, .stack-6 { display: flex; flex-direction: column; gap: var(--sp-6); }
+.stack-8 { display: flex; flex-direction: column; gap: var(--sp-8); }
+.row-flex { display: flex; align-items: center; gap: var(--sp-3); }
+.row-flex.tight { gap: var(--sp-2); }
+.row-flex.top { align-items: flex-start; }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.grow { flex: 1; min-width: 0; }
+.none { flex: none; }
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+
+.mt-1 { margin-top: var(--sp-1); } .mt-2 { margin-top: var(--sp-2); } .mt-3 { margin-top: var(--sp-3); } .mt-4 { margin-top: var(--sp-4); }
+.mt-6 { margin-top: var(--sp-6); } .mt-8 { margin-top: var(--sp-8); }
+.mb-2 { margin-bottom: var(--sp-2); } .mb-3 { margin-bottom: var(--sp-3); } .mb-4 { margin-bottom: var(--sp-4); } .mb-6 { margin-bottom: var(--sp-6); }
+.px-4 { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+.pb-4 { padding-bottom: var(--sp-4); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes pulse { from { opacity: 0.35; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+.center-self { justify-self: center; }

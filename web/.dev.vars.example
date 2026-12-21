@@ -1,0 +1,2 @@
+# Copy to .dev.vars. Generate with: openssl rand -base64 32
+TOKEN_KEY=

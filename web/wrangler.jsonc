@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ethrayi",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+  // Request logs (timings, status codes) — never keys, tokens or photos.
+  "observability": { "enabled": true },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/auth/*", "/mcp", "/mcp/*"]
+  },
+  // Workers AI: the backup bill reader when the user's own key fails (src/worker/backup.ts).
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ethrayi",
+      // Replace with the id printed by `npx wrangler d1 create ethrayi` before the first deploy.
+      "database_id": "69982761-d507-4c4c-86fc-ca4ad91ce1a0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Leave empty to use Sign in with ChatGPT's dynamic registration (what Perfy does, and what
+    // works on 127.0.0.1). Set it to the client ID OpenAI issues you for the hosted site.
+    "CHATGPT_CLIENT_ID": "",
+    // API-key accounts: the first of these models the key can use reads the bills.
+    "OPENAI_MODELS": "gpt-5.1,gpt-5,gpt-5-mini,gpt-4.1,gpt-4o",
+    // Gemini-key accounts. Flash-Lite is the fastest Gemini (Amjad's choice, 2026-10-26); reading a
+    // bill and sorting spoken orders don't need a bigger model, and every reading is checked by repair.ts.
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    // Amjad's account (a hash of his key, not the key): his people, groups and history live in D1,
+    // and he gets the Whisper voice reader and the backup reader. Everyone else's data stays on their
+    // phone and every AI call runs on their own key. A new key = a new id: add it here and move the rows.
+    "OWNER_ACCOUNTS": "key:57a332c02c4a11ce2e9feb4231478c61"
+  }
+  // Secret, not a var: TOKEN_KEY (base64 32 bytes) — `npx wrangler secret put TOKEN_KEY`.
+}
